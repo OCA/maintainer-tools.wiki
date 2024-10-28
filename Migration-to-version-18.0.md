@@ -29,6 +29,7 @@
 * Replace the deprecated `_check_recursion()` method by `_has_cycle()`.
 * Be careful with searches on non stored related fields: they don't log a warning anymore, they throw an exception.
 * The `<div class="oe_chatter">` with all its inner stuff now converts into just `<chatter />`. See https://github.com/odoo/odoo/pull/156463 for more details and sample replacements.
+* `/** @odoo-module **/` can be removed from the JS files. Reference: https://github.com/odoo/odoo/pull/142858
 * Add tests to increase code coverage.
 * Check tasks of previous versions if you are migrating from lower versions than 17. It's also recommended to check past migration guides for things not done in previous migrations.
 * Do the rest of the changes you need to perform for making the module works on the new version.
