@@ -69,6 +69,7 @@
   $ git add -A
   $ git commit -m "[IMP] $module: pre-commit auto fixes"  --no-verify  # it is important to do all the formatting in one commit the first time
   ```
+* On the last step, there may be no changes done by pre-commit, so just ignore the message saying "Nothing to commit".
 * Check https://github.com/OCA/maintainer-tools/wiki/Merge-commits-in-pull-requests for a procedure for reducing commits from "OCA Transbot...".
 * Adapt the module to the 18.0 version following tasks to do.
 * On a shell command, type this for uploading the content to GitHub:
