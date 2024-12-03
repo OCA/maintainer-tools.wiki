@@ -29,7 +29,7 @@
 * Replace the deprecated `_check_recursion()` method by `_has_cycle()`.
 * Be careful with searches on non stored related fields: they don't log a warning anymore, they throw an exception.
 * The `<div class="oe_chatter">` with all its inner stuff now converts into just `<chatter />`. See https://github.com/odoo/odoo/pull/156463 for more details and sample replacements.
-* Missing fields used in domains and attributes are added to the view as invisible automatically. If you encounter fields in views with invisible="True", they can probably be removed. Reference: https://github.com/odoo/odoo/pull/137031
+* Missing fields used in domains and attributes are added to the view as invisible automatically. If you encounter fields in views with `invisible="True"`, they can probably be removed. Reference: https://github.com/odoo/odoo/pull/137031
 * `/** @odoo-module **/` can be removed from the JS files. Reference: https://github.com/odoo/odoo/pull/142858
 * Instead of doing `from odoo import registry` and then `registry(db_name)`, now you have to do `from odoo.modules.registry import Registry` and `Registry(db_name)`. More info at https://github.com/odoo/odoo/pull/178784.
 * You can replace the call to translate a string (`_`) with `self.env._` for getting some performance improvement in some cases. See https://github.com/odoo/odoo/pull/174844.
