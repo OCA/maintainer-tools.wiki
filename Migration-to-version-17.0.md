@@ -57,6 +57,7 @@
     ```
 * Remove `owl="1"` from OWL templates, as it's not needed anymore as all of them are OWL now. Reference: https://github.com/odoo/odoo/pull/130467. Application of this removal in Odoo core: https://github.com/odoo/odoo/pull/141383.
 * Add tests to increase code coverage.
+* Use `BaseCommon` as base test class to reduce overhead from tracking and boost the test suite.
 * Check tasks of previous versions if you are migrating from lower versions than v16. It's also recommended to check past migration guides for things not done in previous migrations.
 * Do the rest of the changes you need to do for making the module works on new version.
 
