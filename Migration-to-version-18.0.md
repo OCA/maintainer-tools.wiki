@@ -35,6 +35,7 @@
 * Instead of doing `from odoo import registry` and then `registry(db_name)`, now you have to do `from odoo.modules.registry import Registry` and `Registry(db_name)`. More info at https://github.com/odoo/odoo/pull/178784.
 * You can replace the call to translate a string (`_`) with `self.env._` for getting some performance improvement in some cases. See https://github.com/odoo/odoo/pull/174844.
 * Add tests to increase code coverage.
+* Use `BaseCommon` as base test class to reduce overhead from tracking and boost the test suite.
 * Check tasks of previous versions if you are migrating from lower versions than 17. It's also recommended to check past migration guides for things not done in previous migrations.
 * Do the rest of the changes you need to perform for making the module works on the new version.
 
