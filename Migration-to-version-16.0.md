@@ -30,6 +30,7 @@
 * Reports, QWeb template and website elements should be adapted if they use some Bootstrap 4 elements, as now Odoo is using Bootstrap 5. You can use the [`convert_string_bootstrap_4to5` openupgradelib method](https://github.com/OCA/openupgradelib/blob/d341a6a9e72a051c23ceefe622040c456f37767a/openupgradelib/openupgrade_160.py#L301) passing the HTML fragment string for getting it automatically converted.
 * Add tests to increase code coverage.
 * If there's a test class using `setUp` to generate test records, move it to `setUpClass` as it's way more performant since it runs only once.
+* Use `BaseCommon` as base test class to reduce overhead from tracking and boost the test suite.
 * If there's a method calling super in the module, check that the method is still there on upstream dependencies and it's not dead code.
 * If there's a method overriding, check that the signature and keywords are maintained in this version, or adapt it conveniently.
 * Check past migration guides for things not done in previous migrations.
