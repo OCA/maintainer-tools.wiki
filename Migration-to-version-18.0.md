@@ -13,6 +13,7 @@
 
 * Bump module version to `18.0.1.0.0`.
 * Remove any possible migration script from previous version (in a nutshell, remove `migrations` folder inside the module if exists).
+* Remove references in CREDITS.rst of past financed migrations by other companies.
 * Squash administrative commits (if any) with the previous commit for reducing commit noise. Check https://github.com/OCA/maintainer-tools/wiki/Merge-commits-in-pull-requests#mergesquash-the-commits-generated-by-bots-or-weblate for details.
 * Replace `tree` view type by `list`. This means everywhere in Python, JS or XML where there's a mentioning of this type.
 
