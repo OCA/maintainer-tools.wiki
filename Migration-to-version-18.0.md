@@ -35,6 +35,8 @@
 * `/** @odoo-module **/` can be removed from the JS files. Reference: https://github.com/odoo/odoo/pull/142858
 * Instead of doing `from odoo import registry` and then `registry(db_name)`, now you have to do `from odoo.modules.registry import Registry` and `Registry(db_name)`. More info at https://github.com/odoo/odoo/pull/178784.
 * You can replace the call to translate a string (`_`) with `self.env._` for getting some performance improvement in some cases. See https://github.com/odoo/odoo/pull/174844.
+* If the module brings from past versions fields in the views as invisible because they are used in expressions (invisible,
+column_invisible, readonly, required, context, domain) of other fields, you can now remove them for cleanliness, as they are auto-added. See more info at https://github.com/odoo/odoo/pull/137031.
 * On JS test tours, `extra_trigger` is not used anymore. Instead, you need to add an extra independent step with this `extra_trigger` as the `trigger`. Example: https://github.com/OCA/e-commerce/pull/1011/commits/c53530c322bb478d329601d3910e3be974223432#diff-0c223ef2d79e98fced67d796049ac325cce1155ab70266f5c22d12ed0944c495L20-L22
 * Add tests to increase code coverage.
 * Use `BaseCommon` as base test class to reduce overhead from tracking and boost the test suite.
