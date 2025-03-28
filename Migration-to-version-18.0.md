@@ -31,6 +31,7 @@
 * `copy` and `copy_data` now work on multiple records. This means that `copy_data` returns a list of values, and `self` may be a multi-recordset. Reference: https://github.com/odoo/odoo/pull/154132
 * On fields definitions, replace the obsolete attribute `group_operator` by `aggregator`. Reference: https://github.com/odoo/odoo/commit/dd7a10aa07d1110608273a3002a985a6df6255bc
 * Be careful with searches on non stored related fields: they don't log a warning anymore, they throw an exception.
+* Whenever possible, define the field `path` on `ir.actions.act_window` records for a nicer URL.
 * The `<div class="oe_chatter">` with all its inner stuff now converts into just `<chatter />`. See https://github.com/odoo/odoo/pull/156463 for more details and sample replacements.
 * Missing fields used in domains and other attributes are added to the view as invisible automatically. If you encounter fields in views with `invisible="True"`, they can probably be removed. Reference: https://github.com/odoo/odoo/pull/137031
 * Field attribute `group_operator` is renamed to `aggregator`. Reference: https://github.com/odoo/odoo/pull/127353/commits/e0280ed070c7927b8b8e8933ba381199a6a1ed4c
