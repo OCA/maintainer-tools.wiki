@@ -42,7 +42,7 @@
 column_invisible, readonly, required, context, domain) of other fields, you can now remove them for cleanliness, as they are auto-added. See more info at https://github.com/odoo/odoo/pull/137031.
 * On JS test tours, `extra_trigger` is not used anymore. Instead, you need to add an extra independent step with this `extra_trigger` as the `trigger`. Example: https://github.com/OCA/e-commerce/pull/1011/commits/c53530c322bb478d329601d3910e3be974223432#diff-0c223ef2d79e98fced67d796049ac325cce1155ab70266f5c22d12ed0944c495L20-L22
 * Add tests to increase code coverage.
-* Disable tracking by setting `tracking_disable` on the whole test env (eg: `cls.env = cls.env(context=dict(cls.env.context, tracking_disable=True))` ) or evaluate the use pf `BaseCommon` as base test class if you need to setup company, currency, users and groups in a special way)
+* Disable tracking by setting `tracking_disable` on the whole test env (eg: `cls.env = cls.env(context=dict(cls.env.context, tracking_disable=True))` ) or evaluate the use of `BaseCommon` as base test class if you need to setup company, currency, users and groups in a special way)
 * Check tasks of previous versions if you are migrating from lower versions than 17. It's also recommended to check past migration guides for things not done in previous migrations.
 * Do the rest of the changes you need to perform for making the module works on the new version.
 
