@@ -81,7 +81,7 @@ column_invisible, readonly, required, context, domain) of other fields, you can 
   ```
 * On the last step, there may be no changes done by pre-commit, so just ignore the message saying "Nothing to commit".
 * Check https://github.com/OCA/maintainer-tools/wiki/Merge-commits-in-pull-requests for a procedure for reducing commits from "OCA Transbot...".
-* Adapt the module to the 18.0 version following tasks to do.
+* Adapt the module to the 18.0 version following [tasks to do](https://github.com/OCA/maintainer-tools/wiki/Migration-to-version-18.0#tasks-to-do-in-the-migration).
 * On a shell command, type this for uploading the content to GitHub:
   ```bash
   $ git add --all
