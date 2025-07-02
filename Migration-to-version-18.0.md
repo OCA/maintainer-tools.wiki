@@ -81,6 +81,11 @@ column_invisible, readonly, required, context, domain) of other fields, you can 
   ```
 * On the last step, there may be no changes done by pre-commit, so just ignore the message saying "Nothing to commit".
 * Check https://github.com/OCA/maintainer-tools/wiki/Merge-commits-in-pull-requests for a procedure for reducing commits from "OCA Transbot...".
+* If the **module is renamed** in the migration, you have to rename the whole commit history. If not done, on the next version, when these commands will be executed again, only the latest commit will be brought. For doing the renaming, execute the following commands:
+  ```
+  git filter-branch --tree-filter 'if [ -d $module ]; then mv $module $new_module_name; fi' HEAD
+  git rebase origin/18.0
+  ```
 * Adapt the module to the 18.0 version following [tasks to do](https://github.com/OCA/maintainer-tools/wiki/Migration-to-version-18.0#tasks-to-do-in-the-migration).
 * On a shell command, type this for uploading the content to GitHub:
   ```bash
