@@ -21,11 +21,15 @@
 * Replace the `_sql_constraints` model variable by new variables instantiating `models.Constraint` or `models.Index`. More info at [odoo/odoo#175783](https://github.com/odoo/odoo/pull/175783).
 * Replace manual timezone manipulations (using pytz, `self.env.context.get("tz")`, etc), by the new `self.env.tz` timezone reference. Check more details in [odoo/odoo#221541](https://github.com/odoo/odoo/pull/221541).
 * On the fields definitions, replace the parameter `auto_join` by `bypass_search_access`. More info at [odoo/odoo#219627](https://github.com/odoo/odoo/pull/219627).
+* Replace `read_group` by `_read_group` (if a backend process) or `formatted_read_group` (if public call). More info at [odoo/odoo#163300](https://github.com/odoo/odoo/pull/163300).
 * On the controllers, replace `type="json" by `type="jsonrpc"` on the `@route` decorator definition. More info at [odoo/odoo#183636](https://github.com/odoo/odoo/pull/183636).
 * If you are using `toggle_active` method, change to be explicit with `action_archive` or `action_unarchive` new methods. More info at [odoo/odoo#183691](https://github.com/odoo/odoo/pull/183691).
+* You may consider add the new decorator `@api.private` to some methods with no initial underscore to make them not accessible to external API. More info at [odoo/odoo#195402](https://github.com/odoo/odoo/pull/195402).
+* You may now use new dynamic dates parameters for domains. More info at [odoo/odoo#216665](https://github.com/odoo/odoo/pull/216665).
 * When using `SUPERUSER_ID` variable, import it from `api` instead inside `odoo` itself. More info at [odoo/odoo@d6a955f10483](https://github.com/odoo/odoo/commit/d6a955f10483).
 * Replace decorator `@ormcache_context` by the regular `@ormcache` and the context keys set as parameters with `self.env.context.get("key")`. More info at [odoo/odoo#220725](https://github.com/odoo/odoo/pull/220725).
 * If using `urljoin` from `urllib.parse`, switch to `odoo.tools.urls.urljoin` helper which abstracts its usage and cover more cases. More info at [odoo/odoo@977e62d91f3e](https://github.com/odoo/odoo/commit/977e62d91f3e).
+* You may want to use the new `odoo.domain` and `odoo.Domain` API for domain manipulation. See some examples at [odoo/odoo#170009](https://github.com/odoo/odoo/pull/170009).
 * Add tests to increase code coverage.
 * Disable tracking by setting `tracking_disable` on the whole test env (eg: `cls.env = cls.env(context=dict(cls.env.context, tracking_disable=True))` ) or evaluate the use of `BaseCommon` as base test class if you need to setup company, currency, users and groups in a special way)
 * Check tasks of previous versions if you are migrating from lower versions than 18. It's also recommended to check past migration guides for things not done in previous migrations.
