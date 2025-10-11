@@ -34,7 +34,7 @@
 * If overriding `search` method for modifying searches result, take into account that this method is not always called in this version. Override `search_fetch` instead.
 * Whenever possible, define the field `path` on `ir.actions.act_window` records for a nicer URL.
 * The `<div class="oe_chatter">` with all its inner stuff now converts into just `<chatter />`. See https://github.com/odoo/odoo/pull/156463 for more details and sample replacements.
-* Missing fields used in domains and other attributes are added to the view as invisible automatically. If you encounter fields in views with `invisible="True"`, they can probably be removed. Reference: https://github.com/odoo/odoo/pull/137031
+* Missing fields used in domains and other attributes are added to the view as invisible automatically. If you encounter fields in views with `invisible="True"` or `invisible="1"`, they can probably be removed. Reference: https://github.com/odoo/odoo/pull/137031
 * `/** @odoo-module **/` can be removed from the JS files. Reference: https://github.com/odoo/odoo/pull/142858
 * Instead of doing `from odoo import registry` and then `registry(db_name)`, now you have to do `from odoo.modules.registry import Registry` and `Registry(db_name)`. More info at https://github.com/odoo/odoo/pull/178784.
 * You can replace the call to translate a string (`_`) with `self.env._` for getting some performance improvement in some cases. See https://github.com/odoo/odoo/pull/174844.
