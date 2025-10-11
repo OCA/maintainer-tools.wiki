@@ -36,8 +36,11 @@
 * The `<div class="oe_chatter">` with all its inner stuff now converts into just `<chatter />`. See https://github.com/odoo/odoo/pull/156463 for more details and sample replacements.
 * Missing fields used in expressions (invisible, column_invisible, readonly, required, context, domain) are now added to the views as invisible ones automatically. If you encounter fields in views with `invisible="True"` or `invisible="1"`, they can probably be removed for cleanliness, as they are auto-added. Reference: https://github.com/odoo/odoo/pull/137031.
 * The kanban views arch have been simplified:
-  * `kanban-box` is replaced by `kanban-card`.
+  * `kanban-box` is replaced by `card` definition.
+  * The elements are now put as regular `<field>` definitions with no embracing `<div>`. Additional `class` attributes may condition the place where they are put.
   * `kanban-tooltip` has been removed.
+  * Weird syntax like `<ul class="oe_kanban_colorpicker" data-field="color"/>` can now be expressed as `<field name="color" widget="kanban_color_picker"/>`.
+  * For showing an image for a many2one field, do `<field name="parent_id" widget="image" options="{'preview_image': 'document'}"/>`.
 
   More info at [odoo/odoo#167751](https://github.com/odoo/odoo/pull/167751).
 * `/** @odoo-module **/` can be removed from the JS files. Reference: https://github.com/odoo/odoo/pull/142858
