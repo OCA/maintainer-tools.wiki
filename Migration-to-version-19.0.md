@@ -31,7 +31,8 @@
 * If using `urljoin` from `urllib.parse`, switch to `odoo.tools.urls.urljoin` helper which abstracts its usage and cover more cases. More info at [odoo/odoo@977e62d91f3e](https://github.com/odoo/odoo/commit/977e62d91f3e).
 * You may want to use the new `odoo.domain` and `odoo.Domain` API for domain manipulation. See some examples at [odoo/odoo#170009](https://github.com/odoo/odoo/pull/170009).
 * Add tests to increase code coverage.
-* Disable tracking by setting `tracking_disable` on the whole test env (eg: `cls.env = cls.env(context=dict(cls.env.context, tracking_disable=True))` ) or evaluate the use of `BaseCommon` as base test class if you need to setup company, currency, users and groups in a special way)
+* Disable tracking by setting `tracking_disable` on the whole test env (eg: `cls.env = cls.env(context=dict(cls.env.context, tracking_disable=True))` ) or evaluate the use of `BaseCommon` as base test class if you need to setup company, currency, users and groups in a special way).
+* If your tests rely on demo data, now they are not installed by default, as in fact, Odoo advises not to rely on them, so it's the occasion to create the data on the tests themselves.
 * Check tasks of previous versions if you are migrating from lower versions than 18. It's also recommended to check past migration guides for things not done in previous migrations.
 * Do the rest of the changes you need to perform for making the module works on the new version.
 
