@@ -33,6 +33,42 @@
 * Add tests to increase code coverage.
 * Disable tracking by setting `tracking_disable` on the whole test env (eg: `cls.env = cls.env(context=dict(cls.env.context, tracking_disable=True))` ) or evaluate the use of `BaseCommon` as base test class if you need to setup company, currency, users and groups in a special way).
 * If your tests rely on demo data, now they are not installed by default, as in fact, Odoo advises not to rely on them, so it's the occasion to create the data on the tests themselves.
+* If you were using `odoo-test-helper` library for loading some fake model in the tests, now you can do it natively without the library.
+
+  Before:
+
+  ``` python
+  from odoo_test_helper import FakeModelLoader
+
+  @classmethod
+  def setUpClass(cls):
+      ...
+      cls.loader = FakeModelLoader(cls.env, cls.__module__)
+      cls.loader.backup_registry()
+      from .fake_models import FakeModel
+      cls.loader.update_registry((FakeModel,))
+
+  @classmethod
+  def tearDownClass(cls):
+      cls.loader.restore_registry()
+      ...
+  ```
+
+  Now:
+
+  ```python
+  from odoo.orm.model_classes import add_to_registry
+
+  @classmethod
+  def setUpClass(cls):
+      ...
+      from .fake_models import FakeModel
+      add_to_registry(cls.registry, FakeModel)
+      cls.registry._setup_models__(cls.env.cr, ["fake.model"])
+      cls.registry.init_models(cls.env.cr, ["fake.model"], {"models_to_check": True})
+      cls.addClassCleanup(cls.registry.__delitem__, "fake.model")
+  ```
+
 * Check tasks of previous versions if you are migrating from lower versions than 18. It's also recommended to check past migration guides for things not done in previous migrations.
 * Do the rest of the changes you need to perform for making the module works on the new version.
 
