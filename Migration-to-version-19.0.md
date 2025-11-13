@@ -24,6 +24,7 @@
 * Replace `read_group` by `_read_group` (if a backend process) or `formatted_read_group` (if public call). More info at [odoo/odoo#163300](https://github.com/odoo/odoo/pull/163300).
 * On the controllers, replace `type="json"` by `type="jsonrpc"` on the `@route` decorator definition. More info at [odoo/odoo#183636](https://github.com/odoo/odoo/pull/183636).
 * Search methods of computed non stored fields now should return a `Domain` object instead of the classical list. More info at [odoo/odoo@4f0d4670ed](https://github.com/odoo/odoo/commit/4f0d4670edea0e989fc939e3b2e75cefd351cfc3).
+* In general, you can replace the use of traditional domains with lists by `Domain` objects (in searches, filtered_domain, etc), for clearer syntax and better optimization. Example: [OCA/commission#646](https://github.com/OCA/commission/pull/646/commits/c6a99353a7caf383350640a5ee28ca586cd14e46#diff-01f804f51f9fa191855019e02883f8d65c56f4cd2394fbf6687d6b211d0c2be5L17-R26).
 * If you are using `toggle_active` method, change it to be explicit with `action_archive` or `action_unarchive` new methods. More info at [odoo/odoo#183691](https://github.com/odoo/odoo/pull/183691).
 * You may consider add the new decorator `@api.private` to some methods with no initial underscore to make them not accessible to external API. More info at [odoo/odoo#195402](https://github.com/odoo/odoo/pull/195402).
 * You may now use new dynamic dates parameters for domains. More info at [odoo/odoo#216665](https://github.com/odoo/odoo/pull/216665).
