@@ -23,7 +23,7 @@
 * On the fields definitions, replace the parameter `auto_join` by `bypass_search_access`. More info at [odoo/odoo#219627](https://github.com/odoo/odoo/pull/219627).
 * Replace `read_group` by `_read_group` (if a backend process) or `formatted_read_group` (if public call). More info at [odoo/odoo#163300](https://github.com/odoo/odoo/pull/163300).
 * On the controllers, replace `type="json"` by `type="jsonrpc"` on the `@route` decorator definition. More info at [odoo/odoo#183636](https://github.com/odoo/odoo/pull/183636).
-* If you are using `toggle_active` method, change to be explicit with `action_archive` or `action_unarchive` new methods. More info at [odoo/odoo#183691](https://github.com/odoo/odoo/pull/183691).
+* If you are using `toggle_active` method, change it to be explicit with `action_archive` or `action_unarchive` new methods. More info at [odoo/odoo#183691](https://github.com/odoo/odoo/pull/183691).
 * You may consider add the new decorator `@api.private` to some methods with no initial underscore to make them not accessible to external API. More info at [odoo/odoo#195402](https://github.com/odoo/odoo/pull/195402).
 * You may now use new dynamic dates parameters for domains. More info at [odoo/odoo#216665](https://github.com/odoo/odoo/pull/216665).
 * When using `SUPERUSER_ID` variable, import it from `api` instead inside `odoo` itself. More info at [odoo/odoo@d6a955f10483](https://github.com/odoo/odoo/commit/d6a955f10483).
