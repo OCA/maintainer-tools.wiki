@@ -20,7 +20,7 @@
   There's a script that automates most of the work provided by Odoo itself. To use it, have a local minimal Odoo installation, and run:
 
   ```shell
-  <path_to_odoo>/odoo-bin upgrade_code --addons-path <path_to_module>
+  <path_to_odoo>/odoo-bin --addons-path=${YOUR_PROJECT} upgrade_code --script 17.5-01-tree-to-list.py
   ```
 
   See this global change with examples in the Odoo PR: https://github.com/odoo/odoo/pull/159909.
