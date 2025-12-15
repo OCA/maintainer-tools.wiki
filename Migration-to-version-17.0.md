@@ -17,7 +17,7 @@
 * If you are overriding `name_get` method, you should now override `_compute_display_name` instead, adding the possible new fields in the `depends` of the method. See https://github.com/odoo/odoo/pull/122085 for more details.
 * If you are using any module hook (pre_init_hook, post_init_hook or uninstall_hook), the argument that is now passed is `env`, so you should convert your methods. See https://github.com/odoo/odoo/commit/b4a7996e967621aa090dc80346e6c3ef1d032dcf for more details.
 * Replace the usage of `get_resource_path` by `file_path` with the new argument syntax. Some examples in https://github.com/odoo/odoo/pull/135607.
-* If you are using `active_id`, `active_ids` or `active_model` in your views (for example, for a smart-button context), you should replace them by the corresponding good practices:
+* If you are using `active_id`, `active_ids` or `active_model` in your views context (for example, for a smart-button context), you should replace them by the corresponding good practices:
   * `id` instead of `active_id`.
   * Hard-coded model name instead of `active_model`.
   * `active_ids` doesn't have direct replacement candidate. It will depend on what you want to achieve. It's a weird case though.
