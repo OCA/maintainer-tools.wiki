@@ -24,6 +24,8 @@
   ```
 
   See this global change with examples in the Odoo PR: https://github.com/odoo/odoo/pull/159909.
+
+  Note that there's a context key for selecting specific list view ref, that must be changed from `tree_view_ref` to `list_view_ref`.
 * `user_has_groups` has been removed, so now you should use `self.env.user.has_group`. More details and examples of the replacement in https://github.com/odoo/odoo/pull/151597.
 * Methods `check_access_rights()` and `check_access_rule()` are replaced by a single method `check_access()`, the same as `_filter_access_rule()` and `_filter_access_rule_python()` by `_filter_access()`. More info at https://github.com/odoo/odoo/pull/179148.
 * `_name_search` is gone, replaced by `_search_display_name`.
