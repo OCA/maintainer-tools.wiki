@@ -27,7 +27,7 @@
 
   Note that there's a context key for selecting specific list view ref, that must be changed from `tree_view_ref` to `list_view_ref`.
 * `user_has_groups` has been removed, so now you should use `self.env.user.has_group`. More details and examples of the replacement in https://github.com/odoo/odoo/pull/151597.
-* Methods `check_access_rights()` and `check_access_rule()` are replaced by a single method `check_access()`, the same as `_filter_access_rules()` and `_filter_access_rules_python()` by `_filter_access()`. More info at https://github.com/odoo/odoo/pull/179148.
+* Methods `check_access_rights()` and `check_access_rule()` are replaced by a single method `check_access()`, the same as `_filter_access_rules()` and `_filter_access_rules_python()` by `_filtered_access()`. More info at https://github.com/odoo/odoo/pull/179148.
 * `_name_search` is gone, replaced by `_search_display_name`.
 * Replace the deprecated `_check_recursion()` method by `_has_cycle()`.
 * `copy` and `copy_data` now work on multiple records. This means that `copy_data` returns a list of values, and `self` may be a multi-recordset. Reference: https://github.com/odoo/odoo/pull/154132
