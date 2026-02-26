@@ -35,26 +35,42 @@
   * The `<div class="o_setting_box *" ...>` is now `<setting ...>`.
   * The divs with classes `o_setting_right_pane` or `o_setting_left_pane` are no more needed and should be removed.
   * The fields, labels, paragraphs are put inside `<setting>` tag.
-* Odoo now blocks by default external calls through `requests` library in the tests. Consider mocking them, or introduce this code in your test:
+* Odoo now blocks by default external calls through `requests` library in the tests. Consider mocking them:
+  * mock example: 
+    * Add this import:
 
-  * Add this import:
+      ```python
+      from unittest.mock import patch
 
-    ```python
-    import requests
-    ```
-  * On `setUpClass`, before calling super:
+      @patch('requests.get') # or requests.post
+      def test_foo(self, mock_post):
+          mock_post.return_value = Mock(
+              status_code=200,
+              json=lambda: PAYOAD,  # dict
+          )
+          # [...]
+      ```
 
-    ```python
-    cls._super_send = requests.Session.send
-    ```
-  * Add this method:
+  * or in last resort introduce this code in your test (discouraged):
 
-    ```python
-    @classmethod
-    def _request_handler(cls, s, r, /, **kw):
-        """Don't block external requests."""
-        return cls._super_send(s, r, **kw)
-    ```
+    * Add this import:
+
+      ```python
+      import requests
+      ```
+    * On `setUpClass`, before calling super:
+
+      ```python
+      cls._super_send = requests.Session.send
+      ```
+    * Add this method:
+
+      ```python
+      @classmethod
+      def _request_handler(cls, s, r, /, **kw):
+          """Don't block external requests."""
+          return cls._super_send(s, r, **kw)
+      ```
 * Remove `owl="1"` from OWL templates, as it's not needed anymore as all of them are OWL now. Reference: https://github.com/odoo/odoo/pull/130467. Application of this removal in Odoo core: https://github.com/odoo/odoo/pull/141383.
 * Add tests to increase code coverage.
 * Use `BaseCommon` as base test class to reduce overhead from tracking and boost the test suite.
