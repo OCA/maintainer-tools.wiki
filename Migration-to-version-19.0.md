@@ -15,6 +15,7 @@
 * Remove any possible migration script from previous version (in a nutshell, remove `migrations` folder inside the module if exists).
 * Remove references in CREDITS.rst of past financed migrations by other companies.
 * If you are comfortable with squashing commits in Git, you could consider to squash administrative commits (if any) with the previous commit for reducing commit noise. Check https://github.com/OCA/maintainer-tools/wiki/Merge-commits-in-pull-requests#mergesquash-the-commits-generated-by-bots-or-weblate for details.
+* On `res.groups`, `category_id` field disappears, replaced by the new field `privilege_id`, which points to a new model `res.groups.privilege`, that you may need to create as well if you are defining a new permission section. More info at https://github.com/odoo/odoo/commit/33637d137ed52f5faabaafd5c208e187042be8eb.
 * On views, menus, actions, reports definition or some more, replace the `groups_id` field by `group_ids`. Specifically, the technical models with this change are `res.users`, `ir.ui.view`, `ir.ui.menu`, `ir.actions`, `ir.actions.report` and `website.page.properties`. More info at [odoo/odoo#179354](https://github.com/odoo/odoo/pull/179354).
 * Replace the following internal variables: `self._cr` -> `self.env.cr`, `self._uid` -> `self.env.uid`, `self._context` -> `self.env.context`.
 * Replace `odoo.osv.expression` by `odoo.fields.Domain` expressions. More info at [odoo/odoo#217708](https://github.com/odoo/odoo/pull/217708).
