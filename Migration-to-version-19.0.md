@@ -35,6 +35,7 @@
 * You may want to use the new `odoo.domain` and `odoo.Domain` API for domain manipulation. See some examples at [odoo/odoo#170009](https://github.com/odoo/odoo/pull/170009).
 * Replace the `args` parameter by `domain` in `name_search` overrides. More info at https://github.com/odoo/odoo/commit/e35bcedab20048807aa3aa17dd8d1e4ea932e3d5.
 * Remove decorator `@api.returns`, and adapt any call relaying on the former behavior. More info at [odoo/odoo#182709](https://github.com/odoo/odoo/pull/182709).
+* Remove `string` and `expand` attributes from the `<group>` tags in search views, like done in [odoo/odoo#220023](https://github.com/odoo/odoo/pull/220023).
 * Add tests to increase code coverage.
 * Disable tracking by setting `tracking_disable` on the whole test env (eg: `cls.env = cls.env(context=dict(cls.env.context, tracking_disable=True))` ) or evaluate the use of `BaseCommon` as base test class if you need to setup company, currency, users and groups in a special way).
 * If your tests rely on demo data, now they are not installed by default, as in fact, Odoo advises not to rely on them, so it's the occasion to create the data on the tests themselves.
