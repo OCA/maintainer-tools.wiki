@@ -2,7 +2,7 @@
 
 * Update yourself with the latest OCA Conventions: https://odoo-community.org/page/contributing
 * Subscribe to the mailing list of the related project: https://odoo-community.org/groups
-* On the corresponding GitHub issue named "Migration to version 19.0", announce which module(s) you want to migrate
+* On the corresponding GitHub issue named "Migration to version 20.0", announce which module(s) you want to migrate
 * [[Install pre-commit]]
 
 # Tasks to do in the migration
@@ -64,10 +64,10 @@
   $ git remote add $user_org git@github.com:$user_org/$repo.git # This mode requires an SSH key in the GitHub account
   $ ... or ....
   $ git remote add $user_org https://github.com/$user_org/$repo.git # This will required to enter user/password each time
-  $ git push $user_org 19.0-mig-$module --set-upstream
+  $ git push $user_org 20.0-mig-$module --set-upstream
   ```
 * Follow the link on the command line or check in https://docs.github.com/en/free-pro-team@latest/github/collaborating-with-issues-and-pull-requests/creating-a-pull-request-from-a-fork how to create the pull request.
-* For being easily searchable and avoiding to duplicate efforts, please name the pull request following this pattern: `[19.0][MIG] <module>: Migration to 19.0`.
+* For being easily searchable and avoiding to duplicate efforts, please name the pull request following this pattern: `[20.0][MIG] <module>: Migration to 20.0`.
 
 **Troubleshooting**
 
