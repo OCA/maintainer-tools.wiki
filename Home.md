@@ -9,6 +9,7 @@
 * [How to translate](https://odoo-community.org/page/translate)
 
 # Migration
+* [[Migration to version 20.0]]
 * [[Migration to version 19.0]]
 * [[Migration to version 18.0]]
 * [[Migration to version 17.0]]
