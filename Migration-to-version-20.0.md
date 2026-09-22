@@ -56,6 +56,10 @@
   git filter-branch --tree-filter 'if [ -d $module ]; then mv $module $new_module_name; fi' HEAD
   git rebase origin/20.0
   ```
+  or this on newer ones:
+  ```
+  git filter-repo --path-rename $module/:$new_module_name/ --refs HEAD --force
+  ```
 * Adapt the module to the 20.0 version following [tasks to do](https://github.com/OCA/maintainer-tools/wiki/Migration-to-version-20.0#tasks-to-do-in-the-migration).
 * On a shell command, type this for uploading the content to GitHub:
   ```bash
