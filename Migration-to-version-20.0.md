@@ -15,6 +15,7 @@
 * Remove any possible migration script from previous version (in a nutshell, remove `migrations` folder inside the module if exists).
 * Remove references in CREDITS.rst of past financed migrations by other companies.
 * If you are comfortable with squashing commits in Git, you could consider to squash administrative commits (if any) with the previous commit for reducing commit noise. Check https://github.com/OCA/maintainer-tools/wiki/Merge-commits-in-pull-requests#mergesquash-the-commits-generated-by-bots-or-weblate for details.
+* The widget `selection_badge` is now split into 2, depending on the field type: `badges_selection` for `selection` fields, and `badges_many2one`for `many2one` fields.
 
 # Tasks NOT to do in the migration
 
