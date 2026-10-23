@@ -15,6 +15,7 @@
 * Remove any possible migration script from previous version (in a nutshell, remove `migrations` folder inside the module if exists).
 * Remove references in CREDITS.rst of past financed migrations by other companies.
 * If you are comfortable with squashing commits in Git, you could consider to squash administrative commits (if any) with the previous commit for reducing commit noise. Check https://github.com/OCA/maintainer-tools/wiki/Merge-commits-in-pull-requests#mergesquash-the-commits-generated-by-bots-or-weblate for details.
+* If you use `BaseCommon` as the base class for your tests, you may need to add `_test_user_groups = None` as a variable assignation at test class, because if not, the tests will be executed with a plain internal user with no extra permissions. Adding this, tests are run as before with the superadmin user (uid=1). The alternative is to add the needed groups a list of strings in that variable, but this is likely to have side effects depending on the already loaded modules that are affecting the manipulated models.
 * The widget `selection_badge` is now split into 2, depending on the field type: `badges_selection` for `selection` fields, and `badges_many2one`for `many2one` fields.
 
 # Tasks NOT to do in the migration
